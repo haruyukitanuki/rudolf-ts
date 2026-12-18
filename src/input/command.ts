@@ -26,20 +26,24 @@ export type Command =
   | SetDeadmanCommand;
 
 /**
- * Freeform command with an arbitrary `kind` string and payload. Spec §6.1 leaves the kind set
- * open and requires producers to accept unknown kinds, so consumers may need to send commands
- * this package does not model.
+ * Command `kind` discriminator values. Spec §6.1 defines this as a closed set of nine kinds;
+ * producers MUST reject commands whose `kind` is outside it. Custom strings are only permitted
+ * as `SetButton` actions, never as new command kinds.
  */
-export interface CustomCommand {
-  kind: string & {};
-  [key: string]: unknown;
-}
+export const CommandKind = {
+  SetNotch: "SetNotch",
+  SetPowerNotch: "SetPowerNotch",
+  SetBrakeNotch: "SetBrakeNotch",
+  SetBrakeSAP: "SetBrakeSAP",
+  SetReverser: "SetReverser",
+  SetButton: "SetButton",
+  SetWiper: "SetWiper",
+  SetAtoNotch: "SetAtoNotch",
+  SetDeadman: "SetDeadman",
+} as const satisfies Record<Command["kind"], Command["kind"]>;
 
-/**
- * Command accepted for sending: the modeled `Command` variants (autocomplete hints) plus
- * freeform `CustomCommand`s.
- */
-export type CommandInput = Command | CustomCommand;
+/** Command `kind` discriminator: one of the nine kinds prescribed in spec §6.1. */
+export type CommandKind = (typeof CommandKind)[keyof typeof CommandKind];
 
-/** Command `kind` discriminator: the modeled kinds (autocomplete hints) plus any freeform string. */
-export type CommandKind = Command["kind"] | (string & {});
+/** Every prescribed command kind, in spec §6.1 order. */
+export const COMMAND_KINDS: readonly CommandKind[] = Object.values(CommandKind);
