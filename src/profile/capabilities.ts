@@ -12,8 +12,8 @@ export type Capabilities = Record<string, unknown>;
 /** Create a new empty capabilities map (every key absent = unsupported). */
 export const emptyCapabilities = (): Capabilities => ({});
 
-/** Capability key gating a prescribed command kind: `input.command.<kind>` (spec §4.3). */
+/** Capability key gating a prescribed command kind: `input.command.<kind>` (spec §4.4.2). */
 export const commandCapabilityKey = (kind: CommandKind): string => `input.command.${kind}`;
 
-/** Capability key gating a `SetButton` action: `input.button.<action>` (spec §4.3). */
+/** Capability key gating a `SetButton` action: `input.button.<action>` (spec §4.4.2). */
 export const buttonCapabilityKey = (action: string): string => `input.button.${action}`;

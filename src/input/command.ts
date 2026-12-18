@@ -40,7 +40,7 @@ export const CommandKind = {
   SetWiper: "SetWiper",
   SetAtoNotch: "SetAtoNotch",
   SetDeadman: "SetDeadman",
-} as const satisfies Record<Command["kind"], Command["kind"]>;
+} as const satisfies { readonly [K in Command["kind"]]: K };
 
 /** Command `kind` discriminator: one of the nine kinds prescribed in spec §6.1. */
 export type CommandKind = (typeof CommandKind)[keyof typeof CommandKind];
