@@ -28,37 +28,36 @@ import type { Time } from "./sections/time.js";
 import { emptyTime } from "./sections/time.js";
 
 /**
- * Per-frame snapshot of dynamic train and cab state emitted by a simulator (sim → consumer).
- * Sent per-frame at the producer's cadence (10 Hz typical; producers may emit faster). Pair with a
- * `SimulatorProfile` sharing the same `scenarioId` for capability flags and vocabulary overrides.
+ * Per-frame snapshot of dynamic train and cab state emitted by a simulator, typically at 10 Hz.
+ * Pair with a `SimulatorProfile` sharing the same `scenarioId` for capability flags and vocabulary overrides.
  */
 export interface OutputDataFrame extends RudolfDocumentBase {
   kind: "OutputDataFrame";
   /** Sim clock + frame counter. */
   time: Time;
-  /** Train identity (number, bound-for, service class) for this run. */
+  /** Train identity for this run. */
   diagram: Diagram;
-  /** Ordered station list for the diagram plus current/next indices. */
+  /** Ordered station list for the diagram. */
   stations: Stations;
-  /** Train-aggregate physics (speed, distance, MR pressure, gradient). */
+  /** Train-aggregate physics. */
   physics: Physics;
-  /** Driver-input state (notches, reverser, ATO/TASC/deadman). */
+  /** Driver-input state. */
   controllers: Controllers;
-  /** Door state: safe-to-proceed flag plus per-car open-side. */
+  /** Door state. */
   doors: Doors;
-  /** Vocabulary-keyed panel-lamp values (0=off, 1=on, 2+=vehicle-specific). */
+  /** Panel-lamp state. */
   lamps: Lamps;
-  /** ATS pattern speed, class, and rich-state info. */
+  /** ATS/ATC state. */
   ats: Ats;
-  /** Upcoming signals with aspect, distance, and transponders. */
+  /** Upcoming signals. */
   signals: Signals;
-  /** Current speed limit and the next change points. */
+  /** Speed limit state. */
   speedLimits: SpeedLimits;
-  /** Per-car dynamic state (occupancy, load, faults, per-bogie dynamics). */
+  /** Per-car dynamic state. */
   cars: Cars;
-  /** Cab switch state (horn, buzzer, headlights, wiper). */
+  /** Cab switch state. */
   switches: Switches;
-  /** Outer game-state context (screen, crew role, drive mode, one-man). */
+  /** Meta game-state context. */
   gameState: GameState;
   /** Sim/vendor-specific blocks keyed `"<namespace>:<concern>"`. */
   extensions: Record<string, unknown> | null;

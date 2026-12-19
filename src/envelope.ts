@@ -1,24 +1,22 @@
-/** Discriminator string identifying which RUDOLF document is on the wire. */
+/** Identifies the document type. */
 export const RudolfDocumentKind = {
+  /** Simulator and vehicle capability profile. */
   SimulatorProfile: "SimulatorProfile",
+  /** Per-frame telemetry snapshot. */
   OutputDataFrame: "OutputDataFrame",
+  /** Driver input sent to the simulator. */
   InputCommand: "InputCommand",
 } as const satisfies Record<string, string>;
 
-/**
- * Discriminator type identifying which RUDOLF document is on the wire.
- * Consumers narrow `RudolfDocumentBase` by checking `kind`.
- */
+/** Identifies the document type. Use `kind` to narrow `RudolfDocumentBase`. */
 export type RudolfDocumentKind = (typeof RudolfDocumentKind)[keyof typeof RudolfDocumentKind];
 
-/** Shared envelope fields present on every RUDOLF document. */
+/** Shared envelope fields present on every document. */
 export interface RudolfDocumentBase {
-  /** RUDOLF schema version this document conforms to. */
   schemaVersion: string;
-  /** Document discriminator. */
   kind: RudolfDocumentKind;
   /** Opaque identifier tying all documents of one play-session together. */
   scenarioId: string;
-  /** ISO 8601 timestamp, including time zone designator, at the producer. */
+  /** ISO 8601 timestamp with time zone when the document was created. */
   sentAt: string;
 }

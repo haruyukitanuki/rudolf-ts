@@ -1,11 +1,7 @@
 /**
- * Panel-lamp state as an integer array. Up to 512 slots; 128 have predefined meanings
- * or are reserved (see the spec §5.7).
- * Values: `0` = off, `1` = on, `2+` = vehicle-specific alternative (blinking, dim, multicolor).
- * Basic HMI that only knows 0/1 SHOULD treat any nonzero as truthy.
- * Default names include `doorClose`, `atsReady`, `atsBrakeApply`, `atsOpen`, `regenerative`,
- * `ebTimer`, `emergencyBrake`, `overload`, `ato`, `snowBrake`, `wheelSlip`
- * (see `DEFAULT_LAMP_VOCABULARY`). Sim/vehicle-specific names are allowed freely.
+ * Panel-lamp state as an integer array: up to 512 slots, 128 predefined or reserved.
+ * `0` = off, `1` = on, `2+` = vehicle-specific. For a basic on/off HMI, treat any nonzero as
+ * truthy, and resolve names via `DEFAULT_LAMP_VOCABULARY` or profile `vocabularies`.
  */
 export interface Lamps {
   /** Lamp index → integer state. See interface docs for the value convention. */

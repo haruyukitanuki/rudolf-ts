@@ -11,8 +11,7 @@ import type {
 } from "./commands.js";
 
 /**
- * Discriminated-union command type. The wire-level `kind` string discriminator
- * picks the concrete subtype (`SetNotchCommand`, `SetButtonCommand`, ...).
+ * Discriminated union of command payloads. `kind` selects the concrete command type.
  */
 export type Command =
   | SetNotchCommand
@@ -26,24 +25,31 @@ export type Command =
   | SetDeadmanCommand;
 
 /**
- * Command `kind` discriminator values. Spec §6.1 defines this as a closed set of nine kinds;
- * producers MUST reject commands whose `kind` is outside it. Custom strings are only permitted
- * as `SetButton` actions, never as new command kinds.
+ * Type of command.
  */
 export const CommandKind = {
+  /** Set the combined power/brake notch (single-handle vehicles). */
   SetNotch: "SetNotch",
+  /** Set the power notch (two-handle vehicles). */
   SetPowerNotch: "SetPowerNotch",
+  /** Set the brake notch (two-handle vehicles). */
   SetBrakeNotch: "SetBrakeNotch",
+  /** Set the Service Application Pressure on a self-lapping brake handle (SAP/自弁). */
   SetBrakeSAP: "SetBrakeSAP",
+  /** Set the reverser position. */
   SetReverser: "SetReverser",
+  /** Press, release, or toggle a discrete cab button. */
   SetButton: "SetButton",
+  /** Set the wiper mode. */
   SetWiper: "SetWiper",
+  /** Set the notch requested by an external ATO controller. */
   SetAtoNotch: "SetAtoNotch",
+  /** Hold or release a deadman/EB channel. */
   SetDeadman: "SetDeadman",
 } as const satisfies { readonly [K in Command["kind"]]: K };
 
-/** Command `kind` discriminator: one of the nine kinds prescribed in spec §6.1. */
+/** Command `kind` discriminator value. */
 export type CommandKind = (typeof CommandKind)[keyof typeof CommandKind];
 
-/** Every prescribed command kind, in spec §6.1 order. */
+/** All command kinds. */
 export const COMMAND_KINDS: readonly CommandKind[] = Object.values(CommandKind);

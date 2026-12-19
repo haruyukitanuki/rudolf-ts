@@ -1,18 +1,18 @@
 /** Train-aggregate physical state. Per-car values live in `Cars`. */
 export interface Physics {
-  /** km/h; train-level; always present. */
+  /** Speed in km/h. Train-level and always present. */
   speed: number;
-  /** Meters traveled from scenario start; always present. */
+  /** Meters traveled from scenario start. Always present. */
   fromStartDistance: number;
-  /** Absolute kilometer-post; null when sim doesn't expose chainage. */
+  /** Absolute kilometer-post. Null when the sim doesn't expose chainage. */
   absoluteDistance: number | null;
-  /** Meters; null when the sim doesn't expose radius. Negative for left turns, positive for right, 0 for straights. */
+  /** Curve radius in meters. Null when the sim doesn't expose it. Negative for left turns, positive for right, 0 for straights. */
   curveRadius: number | null;
-  /** Per mille; null when the sim doesn't expose gradient. */
+  /** Gradient in per mille. Null when the sim doesn't expose it. */
   gradient: number | null;
-  /** Main reservoir (MR) pressure in kPa; train-level; always present. */
+  /** Main reservoir (MR) pressure in kPa. Train-level and always present. */
   mrPressure: number;
-  /** Equalizing reservoir (ER) pressure in kPa; train-level; null when the train doesn't have ER, or the sim doesn't expose. */
+  /** Equalizing reservoir (ER) pressure in kPa. Train-level. Null when the train doesn't have ER, or the sim doesn't expose. */
   erPressure: number | null;
   /** Total load in kg. Only available if `physics.mass` capability is `All` or `TotalOnly`. */
   totalLoadMass: number | null;

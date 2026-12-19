@@ -1,6 +1,6 @@
 import type { Wiper } from "../enums/wiper.js";
 
-/** Cab-switch state: horn, buzzer, headlights, wiper. */
+/** Cab-switch state. */
 export interface Switches {
   /** True while the air horn is sounding. */
   hornAir: boolean;
@@ -14,7 +14,7 @@ export interface Switches {
   headlights: boolean;
   /** True when the headlights are on high beam. Only meaningful when `headlights` is true. */
   highBeam: boolean;
-  /** Wiper mode; null when the vehicle/sim has no wiper. */
+  /** Wiper mode. Null when the vehicle/sim has no wiper. */
   wiper: Wiper | null;
 }
 

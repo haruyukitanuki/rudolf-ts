@@ -1,20 +1,22 @@
 import type { EBDeadmanMethod } from "../enums/eb-deadman-method.js";
 import type { Reverser } from "../enums/reverser.js";
 import type { Wiper } from "../enums/wiper.js";
+import type { GameAction } from "./game-action.js";
+import type { VehicleAction } from "./vehicle-action.js";
 
-/** Reserved `SetNotch` emergency sentinel: a `value <= EB` (regardless of `relative`) means Emergency. */
+/** Emergency sentinel for `SetNotch`: any `value <= EB` means Emergency, regardless of `relative`. */
 export const EB = -100;
 
 /** Set the combined power/brake notch (single-handle vehicles). */
 export interface SetNotchCommand {
   kind: "SetNotch";
   /**
-   * Combined notch. When `relative` is false (default) this is the absolute position:
-   * 0=N, +n=Pn, -1=抑速, -2..=B1.... When `relative` is true this is a signed step delta.
-   * In either mode, `value <= EB` (-100) is Emergency (非常).
+   * Combined notch: 0 = N, +n = Pn, -1 = 抑速, -2 = B1, -3 = B2, ... when `relative` is false
+   * (default). When true, this is a signed step delta. In either mode, `value <= EB` (-100)
+   * is Emergency (非常).
    */
   value: number;
-  /** True = `value` is a signed step delta; default false = absolute position. */
+  /** True = `value` is a signed step delta. Default false = absolute position. */
   relative?: boolean;
 }
 
@@ -22,8 +24,7 @@ export interface SetNotchCommand {
 export interface SetPowerNotchCommand {
   kind: "SetPowerNotch";
   /**
-   * 0 = neutral (cut power).
-   * Positive integers are P1, P2, ... up to the vehicle's max.
+   * 0 = neutral (cut power). Positive integers are P1, P2, ... up to the vehicle's max.
    * Negative integers may have sim-specific uses (e.g., TRAIN CREW 抑速).
    */
   value: number;
@@ -33,8 +34,7 @@ export interface SetPowerNotchCommand {
 export interface SetBrakeNotchCommand {
   kind: "SetBrakeNotch";
   /**
-   * 0 = release brakes.
-   * Positive integers are B1, B2, ... up to EB.
+   * 0 = release brakes. Positive integers are B1, B2, ... up to the vehicle's max.
    * Negative integers may have sim-specific uses.
    */
   value: number;
@@ -43,14 +43,13 @@ export interface SetBrakeNotchCommand {
 /** Set the Service Application Pressure on a self-lapping brake handle (SAP/自弁). */
 export interface SetBrakeSAPCommand {
   kind: "SetBrakeSAP";
-  /** kPa; 0-400 = service, 410 = emergency. */
+  /** Pressure in kPa. Valid values are 0-400 for service and 410 for emergency. */
   kPa: number;
 }
 
 /** Set the reverser position. */
 export interface SetReverserCommand {
   kind: "SetReverser";
-  /** Target reverser position. */
   value: Reverser;
 }
 
@@ -58,15 +57,14 @@ export interface SetReverserCommand {
 export interface SetButtonCommand {
   kind: "SetButton";
   /** Which button, as a `VehicleAction`/`GameAction` string (or a custom capability-gated action). */
-  action: string;
-  /** True = pressed/on; false = released/off. */
+  action: VehicleAction | GameAction | (string & {});
+  /** True = pressed/on. False = released/off. */
   state: boolean;
 }
 
 /** Set the wiper mode. */
 export interface SetWiperCommand {
   kind: "SetWiper";
-  /** Target wiper mode. */
   state: Wiper;
 }
 
@@ -82,6 +80,6 @@ export interface SetDeadmanCommand {
   kind: "SetDeadman";
   /** Which channel (hand/foot/EB). */
   method: EBDeadmanMethod;
-  /** True while the channel is held; false when released. */
+  /** True while the channel is held. False when released. */
   holding: boolean;
 }

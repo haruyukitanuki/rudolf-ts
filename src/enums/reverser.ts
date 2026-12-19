@@ -1,6 +1,4 @@
-/**
- * Reverser position. Adapters MUST clamp out-of-range sim values into this set. All other values are not acceptable.
- */
+/** Reverser position */
 export const Reverser = {
   /** Reverse (後進). */
   Reverse: -1,

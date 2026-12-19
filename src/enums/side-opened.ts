@@ -1,13 +1,6 @@
 /**
- * Which side(s) of a car are currently open. Serialized as its underlying int.
- *
- * - `-1` = Left
- * - `0` = Closed
- * - `1` = Right
- * - `2` = Both
- * - `3` = Open, side unknown (doors open but L/R can't be distinguished)
- *
- * `null` means no per-car door value is available (spec §3.1), not "open, side unknown".
+ * Which side(s) of a car are open. `null` means no per-car value is available.
+ * `3` means open with side unknown.
  */
 export const SideOpened = {
   /** Left doors opened. */

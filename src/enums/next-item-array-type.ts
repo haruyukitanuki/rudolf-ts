@@ -9,7 +9,7 @@ export const NextItemArrayType = {
    * of the scenario.
    */
   MultiDynamic: "MultiDynamic",
-  /** All items from the start to the end of the scenario are exposed. Only applicable to `Stations.list`. */
+  /** All items from the start to the end of the scenario are exposed. Only applicable to `stations.next`. */
   MultiStatic: "MultiStatic",
 } as const satisfies Record<string, string>;
 
