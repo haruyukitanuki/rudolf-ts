@@ -1,8 +1,7 @@
 /** Identity of the simulator + adapter producing this `SimulatorProfile`. */
 export interface SimInfo {
-  /** Simulator software name. */
   name: string;
-  /** Simulator software version (if possible, in semver); null when the sim has no version. */
+  /** Simulator software version (if possible, in semver). Null when the sim has no version. */
   version: string | null;
   /** Adapter package name. */
   adapterName: string;
@@ -10,7 +9,7 @@ export interface SimInfo {
   adapterVersion: string;
 }
 
-/** Create a `SimInfo` with blank identity fields, mirroring the C# field initializers. */
+/** Create a `SimInfo` with blank identity fields. */
 export const emptySimInfo = (): SimInfo => ({
   name: "",
   version: null,

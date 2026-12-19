@@ -1,4 +1,4 @@
-/** Which end of the car a pantograph leans toward (HMI-relative); Both = both ends. */
+/** Which end of the car a pantograph leans toward (HMI-relative). Both = both ends. */
 export const PantographDirection = {
   /** Leans toward the left on HMI. */
   Left: "Left",

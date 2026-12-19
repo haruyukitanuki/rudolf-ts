@@ -12,7 +12,7 @@ export const GameScreen = {
   Result: "Result",
   /** Title screen. */
   Title: "Title",
-  /** Sim process is not running; default value. */
+  /** Sim process is not running. Default value. */
   NotRunning: "NotRunning",
   /** Some other screen the schema doesn't name explicitly. */
   Other: "Other",

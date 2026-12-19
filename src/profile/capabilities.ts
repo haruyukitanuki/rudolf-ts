@@ -1,11 +1,21 @@
+import type { CommandKind } from "../input/command.js";
+import type { GameAction } from "../input/game-action.js";
+import type { VehicleAction } from "../input/vehicle-action.js";
+
 /**
- * Capability flags keyed by dotted path matching `OutputDataFrame` field paths.
- * Values are usually booleans; some keys carry string-enum values (e.g. `physics.perCar`
- * is `'None' | 'FirstCarOnly' | 'All'` (`PerCarPhysicsType`), and `stations.next` /
- * `speedLimits.next` / `signals.next` are `NextItemArrayType`). All keys are OPTIONAL;
- * an absent key MUST be treated as unsupported. See the spec §4.3 for the canonical list.
+ * Capability flags keyed by dotted name: `OutputDataFrame` field paths and
+ * `input.command.*` / `input.button.*` namespaces. Absent keys mean unsupported.
  */
 export type Capabilities = Record<string, unknown>;
 
 /** Create a new empty capabilities map (every key absent = unsupported). */
 export const emptyCapabilities = (): Capabilities => ({});
+
+/** Capability key for a command kind: `input.command.<kind>`. */
+export const commandCapabilityKey = (kind: CommandKind): `input.command.${CommandKind}` =>
+  `input.command.${kind}`;
+
+/** Capability key for a `SetButton` action: `input.button.<action>`. */
+export const buttonCapabilityKey = (
+  action: VehicleAction | GameAction | (string & {}),
+): `input.button.${string}` => `input.button.${action}`;

@@ -1,6 +1,6 @@
 /**
  * Camera/view/UI/sim-meta actions referenced by `SetButtonCommand`.
- * Each value is a button-press or key-press style event (some are momentary, some are toggles).
+ * Each value is a button-press or key-press style event.
  */
 export const GameAction = {
   /** Toggle the exterior/external view (外部視点切替). */

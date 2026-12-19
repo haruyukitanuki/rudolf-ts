@@ -1,7 +1,4 @@
-/**
- * Functional category of a track-side transponder/beacon.
- * Adapters MUST emit `null` rather than guess when they can't categorize.
- */
+/** Functional category of a track-side transponder/beacon, or `null` when it cannot be categorized. */
 export const TransponderCategory = {
   /** Pattern source transponder. */
   Pattern: "Pattern",

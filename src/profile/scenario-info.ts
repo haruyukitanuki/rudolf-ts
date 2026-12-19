@@ -1,6 +1,5 @@
 /** Scenario metadata. */
 export interface ScenarioInfo {
-  /** Scenario title. */
   title: string;
   /** Route identity (e.g. file path stem or route-pack name). */
   route: string;
@@ -16,7 +15,7 @@ export interface ScenarioInfo {
   serviceType: string | null;
 }
 
-/** Create a `ScenarioInfo` with blank metadata, mirroring the C# field initializers. */
+/** Create a `ScenarioInfo` with blank metadata. */
 export const emptyScenarioInfo = (): ScenarioInfo => ({
   title: "",
   route: "",

@@ -12,24 +12,23 @@ import type { Vocabularies } from "./profile/vocabularies.js";
 import { defaultVocabularies } from "./profile/vocabularies.js";
 
 /**
- * Once-per-scenario descriptor of what the sim+vehicle can and cannot fill in subsequent
- * `OutputDataFrame` documents. Sent once at scenario load (and again on vehicle change),
- * cached by `scenarioId`. Lets consumers render "N/A" instead of misleading zeros
- * for fields the sim cannot source.
+ * Describes which `OutputDataFrame` fields the simulator and vehicle can populate.
+ * Sent at scenario load and re-sent when the profile changes with `sequence` incremented.
+ * Cache by `scenarioId` and `sequence`.
  */
 export interface SimulatorProfile extends RudolfDocumentBase {
   kind: "SimulatorProfile";
   /** Incremented when profile data is changed within a drive. */
   sequence: number;
-  /** Simulator + adapter identity (name + version). */
+  /** Simulator and adapter identity. */
   sim: SimInfo;
-  /** Scenario metadata (title, route, author, start time, diagram info). */
+  /** Scenario metadata. */
   scenario: ScenarioInfo;
-  /** Vehicle identity plus static per-car composition (cabs, motors, pantographs). */
+  /** Vehicle identity plus static per-car composition. */
   vehicle: VehicleInfo;
-  /** Capability map declaring which `OutputDataFrame` fields are reliably populated. */
+  /** Capability map declaring which `OutputDataFrame` fields are supported and list of supported `input.command.*` / `input.button.*` keys. */
   capabilities: Capabilities;
-  /** Vocabulary overrides (lamps, signal phase, transponder codes) for this sim+vehicle. */
+  /** Vocabulary overrides for this sim and vehicle. */
   vocabularies: Vocabularies;
 }
 

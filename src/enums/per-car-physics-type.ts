@@ -1,8 +1,8 @@
-/** Availability of data in arrays in `Cars`. */
+/** Availability of per-car physics data in `Cars`. */
 export const PerCarPhysicsType = {
   /** No per-car data is available. */
   None: "None",
-  /** Data is present only for the first car. Consumers must broadcast from the first index of the arrays. */
+  /** Only the first entry in each per-car array contains data. All other entries are undefined and `carNo` may not match the actual train. */
   FirstCarOnly: "FirstCarOnly",
   /** Data is present for all cars. */
   All: "All",

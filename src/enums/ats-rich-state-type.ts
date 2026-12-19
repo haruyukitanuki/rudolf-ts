@@ -1,8 +1,8 @@
 /** Machine-readable category of an ATS event in `AtsRichState`. */
 export const AtsRichStateType = {
-  /** Flat continuous ceiling speed check (速度照査); no falling pattern active. Default cruising state when a fixed speed limit is being enforced. */
+  /** Flat continuous ceiling speed check (速度照査). No falling pattern active. Default cruising state when a fixed speed limit is being enforced. */
   SpeedCheck: "SpeedCheck",
-  /** Falling pattern enforced on a restrictive or stop signal: block, home, or departure (信号パターン). */
+  /** Falling pattern enforced on a restrictive or stop signal (信号パターン). */
   SignalP: "SignalP",
   /** Falling pattern enforced on a curve or turnout speed restriction (C信号). */
   CurveP: "CurveP",
@@ -10,7 +10,7 @@ export const AtsRichStateType = {
   TerminalP: "TerminalP",
   /** Warning that a falling pattern is being approached (P接近). */
   PApproach: "PApproach",
-  /** Chime sounding, awaiting driver confirmation before EB applies; common for ATS-S (確認扱い). */
+  /** Chime sounding, awaiting driver confirmation before EB applies. Common for ATS-S (確認扱い). */
   AckPending: "AckPending",
   /** Service brake applied by the system (常用ブレーキ動作). */
   BApplication: "BApplication",
@@ -24,7 +24,7 @@ export const AtsRichStateType = {
   BIsolated: "BIsolated",
   /** Fault or error condition reported by the safety device (故障). */
   Failure: "Failure",
-  /** Notice to switch over safety system: ATS/ATC, line ruleset, depot/test mode (ATS/ATC切替). */
+  /** Notice to switch over the safety system (ATS/ATC切替). */
   ModeSelect: "ModeSelect",
   /** Unclassified or sim-specific state. */
   Other: "Other",

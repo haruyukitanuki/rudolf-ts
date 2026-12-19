@@ -1,6 +1,6 @@
 /**
  * Physical cab/train control actions referenced by `SetButtonCommand`.
- * Each value is a button-press or key-press style event (some are momentary, some are toggles).
+ * Each value is a button-press or key-press style event.
  */
 export const VehicleAction = {
   /** Reset the EB/deadman alarm (EB復帰). */

@@ -1,18 +1,19 @@
+import type { SideOpened } from "../enums/side-opened.js";
+
 /** Door state for a single car. */
 export interface CarDoorState {
   /** Matches `CarStaticInfo.carNo`. */
   carNo: number;
   /**
-   * Which side(s) are open. See `SideOpened` for the int convention.
-   * `3` (`SideOpened.OpenSideUnknown`) if doors open but side unknown;
-   * `null` only if no value is available (spec §3.1).
+   * Which side(s) are open. `3` (`SideOpened.OpenSideUnknown`) means doors open with
+   * side unknown. `null` means no per-car value is available.
    */
-  sideOpened: number | null;
+  sideOpened: SideOpened | null;
 }
 
-/** Door state: a load-bearing safe-to-proceed flag plus per-car open-side detail. */
+/** Door state. */
 export interface Doors {
-  /** Pilot lamp. */
+  /** Load-bearing "safe to proceed" indication. True when all doors are known closed. */
   allClosed: boolean;
   /** Per-car door state. Empty when the sim doesn't expose per-car detail. */
   perCar: CarDoorState[];

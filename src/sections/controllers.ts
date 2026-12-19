@@ -1,44 +1,40 @@
 import type { EBDeadmanMethod } from "../enums/eb-deadman-method.js";
-import type { Reverser } from "../enums/reverser.js";
+import { Reverser } from "../enums/reverser.js";
 
 /** ATO state. */
 export interface AtoState {
   /** True when ATO is engaged and currently driving. */
   active: boolean;
-  /** The notch ATO is currently commanding; null when ATO is not asserting a value. */
+  /** The notch ATO is currently commanding. Null when ATO is not asserting a value. */
   notch: number | null;
 }
 
 /** Train Automatic Stop Controller state. */
 export interface TascState {
-  /** True when TASC is engaged. */
   active: boolean;
-  /** The brake notch TASC is currently commanding; null when not asserting. */
+  /** The brake notch TASC is currently commanding. Null when not asserting. */
   notch: number | null;
   /** True during the final low-speed alignment phase against the platform stop marker. */
   inching: boolean;
 }
 
-/** Driver-input state: handles, reverser, and automatic driving systems. */
+/** Driver-input state. */
 export interface Controllers {
-  /** Current power notch. */
   powerNotch: number;
-  /** Current brake notch. */
   brakeNotch: number;
-  /** Reverser position. See `Reverser`. */
   reverser: Reverser;
-  /** Auto Train Operation state; null when the vehicle has no ATO. */
+  /** Auto Train Operation state. Null when the vehicle has no ATO. */
   ato: AtoState | null;
-  /** Train Automatic Stop Controller state; null when the vehicle has no TASC. */
+  /** Train Automatic Stop Controller state. Null when the vehicle has no TASC. */
   tasc: TascState | null;
-  /** Which deadman/EB channel is currently engaged; null when nothing is engaged or the sim doesn't model deadman. */
+  /** Which deadman/EB channel is currently engaged. Null when nothing is engaged or the sim doesn't model deadman. */
   deadman: EBDeadmanMethod | null;
 }
 
 export const emptyControllers = (): Controllers => ({
   powerNotch: 0,
   brakeNotch: 0,
-  reverser: 0,
+  reverser: Reverser.Neutral,
   ato: null,
   tasc: null,
   deadman: null,

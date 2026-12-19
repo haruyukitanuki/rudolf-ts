@@ -11,8 +11,7 @@ import type {
 } from "./commands.js";
 
 /**
- * Discriminated-union command type. The wire-level `kind` string discriminator
- * picks the concrete subtype (`SetNotchCommand`, `SetButtonCommand`, ...).
+ * Discriminated union of command payloads. `kind` selects the concrete command type.
  */
 export type Command =
   | SetNotchCommand
@@ -26,20 +25,31 @@ export type Command =
   | SetDeadmanCommand;
 
 /**
- * Freeform command with an arbitrary `kind` string and payload. Spec §6.1 leaves the kind set
- * open and requires producers to accept unknown kinds, so consumers may need to send commands
- * this package does not model.
+ * Type of command.
  */
-export interface CustomCommand {
-  kind: string & {};
-  [key: string]: unknown;
-}
+export const CommandKind = {
+  /** Set the combined power/brake notch (single-handle vehicles). */
+  SetNotch: "SetNotch",
+  /** Set the power notch (two-handle vehicles). */
+  SetPowerNotch: "SetPowerNotch",
+  /** Set the brake notch (two-handle vehicles). */
+  SetBrakeNotch: "SetBrakeNotch",
+  /** Set the Service Application Pressure on a self-lapping brake handle (SAP/自弁). */
+  SetBrakeSAP: "SetBrakeSAP",
+  /** Set the reverser position. */
+  SetReverser: "SetReverser",
+  /** Press, release, or toggle a discrete cab button. */
+  SetButton: "SetButton",
+  /** Set the wiper mode. */
+  SetWiper: "SetWiper",
+  /** Set the notch requested by an external ATO controller. */
+  SetAtoNotch: "SetAtoNotch",
+  /** Hold or release a deadman/EB channel. */
+  SetDeadman: "SetDeadman",
+} as const satisfies { readonly [K in Command["kind"]]: K };
 
-/**
- * Command accepted for sending: the modeled `Command` variants (autocomplete hints) plus
- * freeform `CustomCommand`s.
- */
-export type CommandInput = Command | CustomCommand;
+/** Command `kind` discriminator value. */
+export type CommandKind = (typeof CommandKind)[keyof typeof CommandKind];
 
-/** Command `kind` discriminator: the modeled kinds (autocomplete hints) plus any freeform string. */
-export type CommandKind = Command["kind"] | (string & {});
+/** All command kinds. */
+export const COMMAND_KINDS: readonly CommandKind[] = Object.values(CommandKind);
