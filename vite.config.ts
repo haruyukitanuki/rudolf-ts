@@ -12,9 +12,6 @@ export default defineConfig({
     },
     sourcemap: true,
     minify: false,
-    rollupOptions: {
-      external: [],
-    },
   },
   plugins: [
     dts({
