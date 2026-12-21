@@ -20,7 +20,24 @@ export interface TascState {
 
 /** Driver-input state. */
 export interface Controllers {
+  /**
+   * Power handle position. For notched handles, 0 = neutral and positive integers are P1, P2, ...
+   * For unnotched handles (`powerNotches = 0`), non-holding values are an integer 0 to 100 giving
+   * the percentage applied (0 released, 100 full application). Negative values
+   * `-1..-pHoldingBrakeNotches` represent power-handle holding-brake positions, before N and
+   * power application. Holding-brake counts and negative values are reserved for HMI notch
+   * selection and MUST NOT be repurposed.
+   */
   powerNotch: number;
+  /**
+   * Brake handle position. For notched handles, 0 = release and positive integers are service
+   * brake B1, B2, ... For unnotched handles (`brakeNotches = 0`), non-holding values are an
+   * integer 0 to 100 giving the percentage applied (0 released, 100 full application). Negative
+   * values `-1..-bHoldingBrakeNotches` represent brake-handle holding-brake positions, after N
+   * and just before brake application. Positive values are service brake notches or percentages
+   * and are not shifted by `bHoldingBrakeNotches`. Holding-brake counts and negative values are
+   * reserved for HMI notch selection and MUST NOT be repurposed.
+   */
   brakeNotch: number;
   reverser: Reverser;
   /** Auto Train Operation state. Null when the vehicle has no ATO. */
