@@ -9,19 +9,27 @@ export interface VehicleCapabilities {
   masconBrakeType: MasconBrakeType | null;
   /** Number of power notches (e.g. P1..P5 = 5). `0` means an unnotched power handle; `null` when unknown. */
   powerNotches: number | null;
+  /**
+   * Number of holding-brake (抑速) positions in the negative power-handle range
+   * (`powerNotch = -1..-pHoldingBrakeNotches`), before N and power application. `0` means
+   * none; `null` means unknown. Negative power positions coexist with `0..100` percentages
+   * when `powerNotches = 0`. Reserved for HMI notch selection; MUST NOT be repurposed.
+   */
+  pHoldingBrakeNotches: number | null;
   /** Number of service brake notches (e.g. B1..B7 = 7). `0` means an unnotched brake handle; `null` when unknown. */
   brakeNotches: number | null;
+  /**
+   * Number of holding-brake (抑速) positions in the negative brake-handle range, after N
+   * and just before brake application. `0` means none; `null` means unknown. Usually `0`
+   * or `1`, though any nonnegative count is valid. Reserved for HMI notch selection;
+   * MUST NOT be repurposed.
+   */
+  bHoldingBrakeNotches: number | null;
   /** Signed notch value representing EB in the SetNotch encoding (e.g. `-8`, not the `-999` sentinel). Null when unknown. */
   ebNotch: number | null;
-  /**
-   * Number of holding-brake (抑速) notches. `0` = none; `null` = unknown; `1` = a single
-   * hold-brake position after N and before service brake notches start; values above `1`
-   * refer to negative power-notch values.
-   */
-  holdingBrakeNotches: number | null;
-  /** Air-compressor cut-in (start) pressure in kPa. Null when unknown. */
+  /** Air-compressor cut-in (start) pressure in kPa. `-1` when the train does not use an automatic compressor; `null` when unknown. */
   cpStartPressure: number | null;
-  /** Air-compressor cut-out (stop) pressure in kPa. Null when unknown. */
+  /** Air-compressor cut-out (stop) pressure in kPa. `-1` when the train does not use an automatic compressor; `null` when unknown. */
   cpStopPressure: number | null;
   /** SAP emergency brake pressure in kPa. Null when unknown. */
   sapEbPressure: number | null;
@@ -38,9 +46,10 @@ export const emptyVehicleCapabilities = (): VehicleCapabilities => ({
   masconType: null,
   masconBrakeType: null,
   powerNotches: null,
+  pHoldingBrakeNotches: null,
   brakeNotches: null,
+  bHoldingBrakeNotches: null,
   ebNotch: null,
-  holdingBrakeNotches: null,
   cpStartPressure: null,
   cpStopPressure: null,
   sapEbPressure: null,
