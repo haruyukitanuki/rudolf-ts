@@ -4,16 +4,23 @@ import type { Wiper } from "../enums/wiper.js";
 import type { GameAction } from "./game-action.js";
 import type { VehicleAction } from "./vehicle-action.js";
 
-/** Emergency sentinel for `SetNotch`: any `value <= EB` means Emergency, regardless of `relative`. */
-export const EB = -100;
+/** Emergency sentinel for `SetNotch`: any `value <= EB` (-999) means Emergency, regardless of `relative`. */
+export const EB = -999;
 
 /** Set the combined power/brake notch (single-handle vehicles). */
 export interface SetNotchCommand {
   kind: "SetNotch";
   /**
-   * Combined notch: 0 = N, +n = Pn, -1 = 抑速, -2 = B1, -3 = B2, ... when `relative` is false
-   * (default). When true, this is a signed step delta. In either mode, `value <= EB` (-100)
-   * is Emergency (非常).
+   * Combined notch for a single-handle mascon. When `relative` is false (default) the value is
+   * absolute: `0 = N`; positive values are power (`+1..+powerNotches` notched, `+1..+100`
+   * percent when `powerNotches = 0`); negative values are the brake side of the single handle.
+   * `bHoldingBrakeNotches` reserves `-1..-b` for holding-brake positions; service brake values
+   * start at `-(b+1)` (`-(b+1)` = B1 or 1%, through `-(b+100)` = 100% when `brakeNotches = 0`).
+   * When `relative` is true the value is a signed delta in the same units. `SetNotch` ignores
+   * power-handle holding positions (`pHoldingBrakeNotches`); those remain exclusive to
+   * `SetPowerNotch`. Holding-brake counts and negative values are reserved for HMI notch
+   * selection and MUST NOT be repurposed. Any `value <= EB` (`-999`) is Emergency regardless of
+   * `relative`.
    */
   value: number;
   /** True = `value` is a signed step delta. Default false = absolute position. */
@@ -25,7 +32,9 @@ export interface SetPowerNotchCommand {
   kind: "SetPowerNotch";
   /**
    * 0 = neutral (cut power). Positive integers are P1, P2, ... up to the vehicle's max.
-   * Negative integers may have sim-specific uses (e.g., TRAIN CREW 抑速).
+   * When `powerNotches = 0`, nonnegative values are an integer 0 to 100 giving the requested
+   * percentage applied. Negative values `-1..-pHoldingBrakeNotches` select power-handle
+   * holding-brake positions (e.g. TRAIN CREW 抑速).
    */
   value: number;
 }
@@ -34,8 +43,10 @@ export interface SetPowerNotchCommand {
 export interface SetBrakeNotchCommand {
   kind: "SetBrakeNotch";
   /**
-   * 0 = release brakes. Positive integers are B1, B2, ... up to the vehicle's max.
-   * Negative integers may have sim-specific uses.
+   * 0 = release brakes. Positive integers are service brake B1, B2, ... up to the vehicle's max.
+   * Negative values `-1..-bHoldingBrakeNotches` select brake-handle holding-brake positions.
+   * When `brakeNotches = 0`, nonnegative values are an integer 0 to 100 giving the requested
+   * percentage applied.
    */
   value: number;
 }
@@ -43,7 +54,10 @@ export interface SetBrakeNotchCommand {
 /** Set the Service Application Pressure on a self-lapping brake handle (SAP/自弁). */
 export interface SetBrakeSAPCommand {
   kind: "SetBrakeSAP";
-  /** Pressure in kPa. Valid values are 0-400 for service and 410 for emergency. */
+  /**
+   * Pressure in kPa using vehicle-capability values: `0` is the minimum,
+   * `sapMaxServicePressure` defines the service range, and `sapEbPressure` is emergency.
+   */
   kPa: number;
 }
 
