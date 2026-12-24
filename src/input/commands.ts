@@ -7,6 +7,9 @@ import type { VehicleAction } from "./vehicle-action.js";
 /** Emergency sentinel for `SetNotch`: any `value <= EB` (-999) means Emergency, regardless of `relative`. */
 export const EB = -999;
 
+/** Emergency sentinel for `SetBrakeNotch` and raw `controllers.brakeNotch` values. */
+export const BRAKE_EB = 999;
+
 /** Set the combined power/brake notch (single-handle vehicles). */
 export interface SetNotchCommand {
   kind: "SetNotch";
@@ -43,10 +46,11 @@ export interface SetPowerNotchCommand {
 export interface SetBrakeNotchCommand {
   kind: "SetBrakeNotch";
   /**
-   * 0 = release brakes. Positive integers are service brake B1, B2, ... up to the vehicle's max.
-   * Negative values `-1..-bHoldingBrakeNotches` select brake-handle holding-brake positions.
-   * When `brakeNotches = 0`, nonnegative values are an integer 0 to 100 giving the requested
-   * percentage applied.
+   * 0 = release brakes. Positive integers (other than `999`) are service brake B1, B2, ... up to
+   * the vehicle's max. Negative values `-1..-bHoldingBrakeNotches` select brake-handle
+   * holding-brake positions. When `brakeNotches = 0`, nonnegative values are an integer 0 to 100
+   * giving the requested percentage applied, except `999` (`BRAKE_EB`) for EB. Value `999`
+   * (`BRAKE_EB`) selects Emergency regardless of train type.
    */
   value: number;
 }
