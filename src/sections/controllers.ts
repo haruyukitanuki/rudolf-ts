@@ -30,13 +30,15 @@ export interface Controllers {
    */
   powerNotch: number;
   /**
-   * Brake handle position. For notched handles, 0 = release and positive integers are service
-   * brake B1, B2, ... For unnotched handles (`brakeNotches = 0`), non-holding values are an
-   * integer 0 to 100 giving the percentage applied (0 released, 100 full application). Negative
-   * values `-1..-bHoldingBrakeNotches` represent brake-handle holding-brake positions, after N
-   * and just before brake application. Positive values are service brake notches or percentages
-   * and are not shifted by `bHoldingBrakeNotches`. Holding-brake counts and negative values are
-   * reserved for HMI notch selection and MUST NOT be repurposed.
+   * Brake handle position. Producers preserve raw values. For notched handles, 0 = release and
+   * positive integers below `vehicle.capabilities.ebNotch` are service brake B1, B2, ... For
+   * unnotched handles (`brakeNotches = 0`), non-holding service values are an integer `0..100`
+   * giving the percentage applied (0 released, 100 full application) and EB is `101`. Raw
+   * values `>= vehicle.capabilities.ebNotch` represent EB. Negative values
+   * `-1..-bHoldingBrakeNotches` still represent brake-handle holding-brake positions, after N
+   * and just before brake application. Positive raw values below `ebNotch` are service brake
+   * notches or percentages and are not shifted by `bHoldingBrakeNotches`. Holding-brake counts
+   * and negative values are reserved for HMI notch selection and MUST NOT be repurposed.
    */
   brakeNotch: number;
   reverser: Reverser;
