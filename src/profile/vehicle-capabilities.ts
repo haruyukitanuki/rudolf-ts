@@ -16,7 +16,7 @@ export interface VehicleCapabilities {
    * when `powerNotches = 0`. Reserved for HMI notch selection; MUST NOT be repurposed.
    */
   pHoldingBrakeNotches: number | null;
-  /** Number of service brake notches (e.g. B1..B7 = 7). `0` means an unnotched brake handle; `null` when unknown. */
+  /** Number of service brake notches, excluding `ebNotch` (e.g. B1..B7 = 7). `0` means an unnotched brake handle; `null` when unknown. */
   brakeNotches: number | null;
   /**
    * Number of holding-brake (抑速) positions in the negative brake-handle range, after N
@@ -25,7 +25,12 @@ export interface VehicleCapabilities {
    * MUST NOT be repurposed.
    */
   bHoldingBrakeNotches: number | null;
-  /** Signed notch value representing EB in the SetNotch encoding (e.g. `-8`, not the `-999` sentinel). Null when unknown. */
+  /**
+   * Positive integer threshold for raw brake values representing EB (values `>= ebNotch`).
+   * `brakeNotches` counts service brakes only and excludes `ebNotch` (e.g. B1..B7 means
+   * `brakeNotches = 7` and `ebNotch = 8`). Unnotched handles use `0..100` percentages and
+   * `ebNotch = 101`. `null` means unknown.
+   */
   ebNotch: number | null;
   /** Air-compressor cut-in (start) pressure in kPa. `-1` when the train does not use an automatic compressor; `null` when unknown. */
   cpStartPressure: number | null;
